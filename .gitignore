@@ -1,0 +1,35 @@
+# Terraform: state, local credentials, plans, downloaded providers
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+crash.log
+crash.*.log
+
+# Build and dependency artifacts
+**/.build/
+**/node_modules/
+frontend/dist/
+terraform/**/*.zip
+__pycache__/
+*.py[cod]
+
+# Local generated resource inventory
+scripts/information.md
+scripts/glue-tables.md
+
+# Local raw datasets (obtain separately; review redistribution rights)
+data/*.csv
+data/*.json
+
+# Local environment files and editor files
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

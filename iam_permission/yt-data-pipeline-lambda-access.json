@@ -1,0 +1,47 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "S3ListAccess",
+      "Effect": "Allow",
+      "Action": ["s3:ListBucket", "s3:GetBucketLocation"],
+      "Resource": ${s3_bucket_resources}
+    },
+    {
+      "Sid": "S3ObjectAccess",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject"],
+      "Resource": ${s3_object_resources}
+    },
+    {
+      "Sid": "AthenaResultsObjectAccess",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject"],
+      "Resource": ${athena_result_objects}
+    },
+    {
+      "Sid": "DeleteReferenceParquetForPartitionOverwrite",
+      "Effect": "Allow",
+      "Action": "s3:DeleteObject",
+      "Resource": ${silver_reference_objects}
+    },
+    {
+      "Sid": "GlueAccess",
+      "Effect": "Allow",
+      "Action": ["glue:GetTable", "glue:GetDatabase", "glue:CreateTable", "glue:UpdateTable", "glue:GetPartitions", "glue:CreatePartition", "glue:BatchCreatePartition"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "PublishPipelineAlerts",
+      "Effect": "Allow",
+      "Action": "sns:Publish",
+      "Resource": ${sns_resource}
+    },
+    {
+      "Sid": "AthenaAccess",
+      "Effect": "Allow",
+      "Action": ["athena:GetWorkGroup", "athena:StartQueryExecution", "athena:GetQueryExecution", "athena:GetQueryResults"],
+      "Resource": "*"
+    }
+  ]
+}

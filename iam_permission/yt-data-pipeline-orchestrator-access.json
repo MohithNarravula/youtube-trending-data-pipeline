@@ -1,0 +1,23 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "InvokePipelineLambdas",
+      "Effect": "Allow",
+      "Action": ["lambda:InvokeFunction"],
+      "Resource": ${lambda_resources}
+    },
+    {
+      "Sid": "RunPipelineGlueJobs",
+      "Effect": "Allow",
+      "Action": ["glue:StartJobRun", "glue:GetJobRun", "glue:GetJobRuns", "glue:BatchStopJobRun"],
+      "Resource": ${glue_resources}
+    },
+    {
+      "Sid": "PublishPipelineAlerts",
+      "Effect": "Allow",
+      "Action": ["sns:Publish"],
+      "Resource": ${sns_resource}
+    }
+  ]
+}

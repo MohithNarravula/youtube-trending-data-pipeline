@@ -1,0 +1,18 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListDashboardSummaries",
+      "Effect": "Allow",
+      "Action": ["s3:ListBucket"],
+      "Resource": ${gold_bucket_arn},
+      "Condition": {"StringLike": {"s3:prefix": ["youtube/dashboard_summaries/*"]}}
+    },
+    {
+      "Sid": "ReadDashboardSummaries",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject"],
+      "Resource": ${gold_summary_objects_arn}
+    }
+  ]
+}

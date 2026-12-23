@@ -1,0 +1,7 @@
+aws_region      = "us-east-2"
+environment     = "dev"
+# Set TF_VAR_youtube_api_key in your environment; keep real secrets out of this file.
+# alert_email = "you@example.com"
+
+# Supply a layer with pandas and awswrangler for the reference and DQ Lambdas.
+# lambda_layer_arns = ["arn:aws:lambda:us-east-2:123456789012:layer:aws-data-wrangler:1"]
