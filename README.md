@@ -4,7 +4,6 @@
 
 The platform brings together historical YouTube trending-video CSVs, category reference JSON, and regional requests to the YouTube Data API. It stores raw data in **Amazon S3 Bronze**, transforms supported datasets to **Silver Parquet**, checks data quality, and publishes **Gold analytics and dashboard-ready JSON summaries**. A separate **React + Vite website** displays those summaries through a **read-only REST API**, without exposing the Gold S3 bucket to browsers.
 
-> **Implementation status (documented project snapshot):** This repository includes working infrastructure and application components, with the integration and data-quality limitations documented below. Historical statistics processing is supported for a configured subset of regions; the live statistics JSON path is **not yet a fully integrated Bronze-to-Silver process**. The current dashboard is **analytics-only**—it does not provide pipeline control or infrastructure destruction.
 
 ## Contents
 
@@ -233,7 +232,7 @@ This is an **example against the intended Gold schema**. Adjust the database and
 ├── data/                     # Local historical datasets
 ├── data_quality/             # Athena-based data-quality Lambda
 ├── docs/
-│   └── architecture.png      # Current diagram (copy the supplied asset here)
+│   └── YouTube_Trending_Analytics_Architecture.png      # Current diagram (copy the supplied asset here)
 ├── frontend/                 # React + Vite analytics dashboard
 ├── glue_jobs/                # Bronze → Silver, Silver → Gold PySpark jobs
 ├── iam_permission/           # IAM JSON templates
